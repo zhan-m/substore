@@ -226,6 +226,27 @@ rule-providers:
     behavior: classical
     url: "https://github.zhan-m.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/dmm.yaml"
     path: "./ruleset/MetaCubeX/dmm.yaml"
+  twitter:
+    type: http
+    format: yaml
+    interval: 86400
+    behavior: classical
+    url: "https://github.zhan-m.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/twitter.yaml"
+    path: "./ruleset/MetaCubeX/twitter.yaml"
+  instagram:
+    type: http
+    format: yaml
+    interval: 86400
+    behavior: classical
+    url: "https://github.zhan-m.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/instagram.yaml"
+    path: "./ruleset/MetaCubeX/instagram.yaml"
+  tiktok:
+    type: http
+    format: yaml
+    interval: 86400
+    behavior: classical
+    url: "https://github.zhan-m.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/tiktok.yaml"
+    path: "./ruleset/MetaCubeX/tiktok.yaml"
 
 rules:
   # 拒绝 aTrust 慢网关的 TCP 6441 连接，优先于直连规则，让客户端尝试其他候选网关。
@@ -267,6 +288,14 @@ rules:
   - "RULE-SET,icloud,🔰 模式选择"
   - "RULE-SET,apple,🔰 模式选择"
   - "RULE-SET,google,🔰 模式选择"
+  # 共享 CDN 仅匹配实测主机名。平台规则放在通用境外规则之前。
+  - "DOMAIN,video.twimg.com.cdn.cloudflare.net,🌍 国外媒体"
+  - "DOMAIN,abs.twimg.com.cdn.cloudflare.net,🌍 国外媒体"
+  - "DOMAIN,dualstack.twimg.twitter.map.fastly.net,🌍 国外媒体"
+  - "DOMAIN,scontent.cdninstagram.com,🌍 国外媒体"
+  - "RULE-SET,twitter,🌍 国外媒体"
+  - "RULE-SET,instagram,🌍 国外媒体"
+  - "RULE-SET,tiktok,🌍 国外媒体"
   - "RULE-SET,proxy,🔰 模式选择"
   - "RULE-SET,gfw,🔰 模式选择"
   - "RULE-SET,tld-not-cn,🔰 模式选择"
@@ -406,9 +435,9 @@ proxy-groups:
   - name: "🌍 国外媒体"
     type: select
     proxies:
+      - "🛫 直连中转"
       - "🔰 模式选择"
       - "⛓️ 链式代理"
-      - "🛫 直连中转"
       - "🛬 直连落地"
       - "♻️ 直连选优"
       - "🔗 全局直连"
